@@ -376,16 +376,15 @@ a {
   color: var(--muted);
 }
 .combo li.brand-heading {
+  display: block;
+  padding: .65rem .8rem .55rem;
+  margin-top: .35rem;
   font-weight: 800;
   color: var(--text);
+  background: var(--soft);
+  border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--card-border);
-  margin-top: .15rem;
-}
-.combo li.series-heading {
-  padding-left: 1.25rem;
-  font-weight: 700;
-  color: var(--primary);
-  font-size: .86rem;
+  letter-spacing: .02em;
 }
 
 .vs {
@@ -8211,7 +8210,6 @@ function makeCombo(inputId, listId) {
     }
 
     let lastBrand = '';
-    let lastSeries = '';
     shown.forEach((p, i) => {
       const info = seriesInfo(p);
       if (p.brand !== lastBrand) {
@@ -8221,15 +8219,6 @@ function makeCombo(inputId, listId) {
         heading.textContent = p.brand;
         list.appendChild(heading);
         lastBrand = p.brand;
-        lastSeries = '';
-      }
-      if (info.key !== lastSeries) {
-        const seriesHeading = document.createElement('li');
-        seriesHeading.setAttribute('role','presentation');
-        seriesHeading.className = 'empty series-heading';
-        seriesHeading.textContent = `${info.label} · ${info.dateLabel}`;
-        list.appendChild(seriesHeading);
-        lastSeries = info.key;
       }
       const li = document.createElement('li');
 
