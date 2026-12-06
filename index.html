@@ -25,23 +25,23 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
   color-scheme: light;
 
-  --bg: #ffffff;
+  --bg: #f6f6f8;
   --surface: #ffffff;
   --text: #121214;
-  --muted: #55555b;
-  --border: #a7a7ad;
-  --card-border: #dedee2;
+  --muted: #62626b;
+  --border: rgba(0,0,0,.10);
+  --card-border: rgba(0,0,0,.075);
 
   --primary: #E0091F;
   --primary-h: #b70719;
   --ink: #ffffff;
-  --soft: #f1f1f2;
+  --soft: #eeeff2;
 
   --good-bg: #dcfce7;
   --good-ink: #14532d;
@@ -54,23 +54,23 @@
   --t3: #4d7c0f;
   --t4: #15803d;
 
-  --shadow: 0 1px 2px rgba(0,0,0,.05),
-            0 10px 28px -14px rgba(0,0,0,.18);
+  --shadow: 0 1px 2px rgba(0,0,0,.025),
+            0 16px 42px -28px rgba(0,0,0,.22);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #121214;
-  --surface: #1e1e21;
+  --bg: #0e0e10;
+  --surface: #18181b;
   --text: #F2F2F2;
-  --muted: #bdbdc2;
-  --border: #626268;
-  --card-border: #626268;
+  --muted: #a7a7b0;
+  --border: rgba(255,255,255,.10);
+  --card-border: rgba(255,255,255,.075);
 
   --primary: #E0091F;
   --primary-h: #b70719;
-  --soft: #303034;
+  --soft: #252529;
 
   --good-bg: rgba(34,197,94,.18);
   --good-ink: #86efac;
@@ -83,8 +83,8 @@
   --t3: #a3e635;
   --t4: #4ade80;
 
-  --shadow: 0 1px 2px rgba(0,0,0,.4),
-            0 10px 28px -14px rgba(0,0,0,.6);
+  --shadow: 0 1px 2px rgba(0,0,0,.28),
+            0 18px 44px -26px rgba(0,0,0,.72);
 }
 
 *, *::before, *::after {
@@ -110,9 +110,10 @@ body {
 }
 
 h1, h2, h3 {
+  font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
   line-height: 1.2;
   margin: 0;
-  letter-spacing: -.01em;
+  letter-spacing: -.025em;
 }
 
 p {
@@ -437,7 +438,7 @@ a {
   height: 100%;
   box-sizing: border-box;
   padding: 14px;
-  border: 1.5px solid var(--card-border);
+  border: 1px solid var(--card-border);
   border-radius: 14px;
   background: var(--surface);
   cursor: pointer;
@@ -445,9 +446,30 @@ a {
 }
 
 .use-ico {
-  font-size: 28px;
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
   margin-bottom: 6px;
+  color: var(--muted);
+  transition: color .18s ease;
+}
+
+.use-ico svg,
+.btn-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.use-card input:checked + .use-body .use-ico {
+  color: var(--primary);
 }
 
 .use-t {
@@ -575,7 +597,10 @@ a {
   font-weight: 800;
   line-height: 1;
   letter-spacing: -.04em;
+  font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
   font-size: clamp(3.8rem, 13vw, 6rem);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 
 .score .of {
@@ -586,6 +611,7 @@ a {
 }
 
 .verdict {
+  font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
   font-weight: 800;
   font-size: clamp(1.7rem, 5.5vw, 2.5rem);
   margin-top: .4rem;
@@ -628,18 +654,30 @@ a {
 }
 
 .track {
+  --score-fill: 0%;
+  --active-verdict: var(--primary);
   position: relative;
-  height: 18px;
+  height: 12px;
   border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    #dc2626 0%,
-    #f97316 25%,
-    #eab308 50%,
-    #84cc16 75%,
-    #16a34a 100%
-  );
+  background: var(--soft);
+  overflow: visible;
 }
+
+.track::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--score-fill);
+  border-radius: inherit;
+  background: var(--active-verdict);
+  transition: width 1.1s cubic-bezier(.2,.8,.2,1);
+}
+
+[data-tier="0"] .track { --active-verdict: var(--t0); }
+[data-tier="1"] .track { --active-verdict: var(--t1); }
+[data-tier="2"] .track { --active-verdict: var(--t2); }
+[data-tier="3"] .track { --active-verdict: var(--t3); }
+[data-tier="4"] .track { --active-verdict: var(--t4); }
 
 .pin {
   position: absolute;
@@ -648,10 +686,11 @@ a {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: #fff;
-  border: 5px solid #111827;
+  background: var(--surface);
+  border: 3px solid var(--active-verdict, var(--primary));
   transform: translate(-50%, -50%);
-  box-shadow: 0 2px 8px rgba(0,0,0,.35);
+  box-shadow: 0 2px 8px rgba(0,0,0,.14);
+  z-index: 1;
   transition: left 1.1s cubic-bezier(.2,.8,.2,1);
 }
 
@@ -704,28 +743,30 @@ a {
 
 .reasons li {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: .7rem;
-  align-items: start;
-  padding: .75rem .9rem;
-  border-radius: 8px;
-  border-left: 4px solid;
+  grid-template-columns: 28px 1fr;
+  gap: .75rem;
+  align-items: center;
+  padding: .8rem .9rem;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  background: var(--surface);
 }
 
-.reasons li.good {
-  background: var(--good-bg);
-  border-color: #16a34a;
+.reason-status {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: .88rem;
+  line-height: 1;
+  font-weight: 800;
+  border: 1px solid currentColor;
 }
 
-.reasons li.warn {
-  background: var(--warn-bg);
-  border-color: #d97706;
-}
-
-.reasons li.bad {
-  background: var(--bad-bg);
-  border-color: #dc2626;
-}
+.reason-status.good { color: var(--t4); background: var(--soft); }
+.reason-status.warn { color: var(--t2); background: var(--soft); }
+.reason-status.bad { color: var(--t0); background: var(--soft); }
 
 .actions {
   display: flex;
@@ -938,7 +979,7 @@ footer a {
 .swap-btn { width:44px; height:44px; padding:0; border:1px solid var(--card-border); border-radius:8px; background:var(--surface); color:var(--primary); font:inherit; font-size:1.55rem; font-weight:700; cursor:pointer; }
 .swap-btn:hover { border-color:var(--primary); }
 .swap-btn:focus-visible { outline:3px solid var(--primary); outline-offset:2px; }
-.reasons li.note { display:block; padding:0 .2rem; border:0; background:transparent; color:var(--muted); font-size:.85rem; line-height:1.5; }
+.reasons li.note { display:block; padding:.25rem .1rem; border:0; background:transparent; color:var(--muted); font-size:.85rem; line-height:1.5; }
 .how{margin:.2rem 0 .8rem;font-size:.92rem;color:var(--muted)}
 .how summary{cursor:pointer;font-weight:600;color:var(--text);padding:.3rem 0}
 .how p{margin:.5rem 0}
@@ -1058,7 +1099,7 @@ footer a {
     <label class="use-card">
       <input type="radio" name="guna" value="harian" checked>
       <span class="use-body">
-        <span class="use-ico">📱</span>
+        <span class="use-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.2"/><path d="M10 18.5h4"/></svg></span>
         <span class="use-t">Guna Harian</span>
         <span class="use-d">Bateri, skrin &amp; kelajuan</span>
       </span>
@@ -1067,7 +1108,7 @@ footer a {
     <label class="use-card">
       <input type="radio" name="guna" value="foto">
       <span class="use-body">
-        <span class="use-ico">📷</span>
+        <span class="use-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.6-2h6.8L17 7h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 7Z"/><circle cx="12" cy="12.5" r="3.5"/><path d="M18 9h.01"/></svg></span>
         <span class="use-t">Fotografi</span>
         <span class="use-d">Gambar cantik &amp; zoom jauh</span>
       </span>
@@ -1076,7 +1117,7 @@ footer a {
     <label class="use-card">
       <input type="radio" name="guna" value="video">
       <span class="use-body">
-        <span class="use-ico">🎬</span>
+        <span class="use-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13.5" height="12" rx="2"/><path d="m16 10 5.5-3v10L16 14"/></svg></span>
         <span class="use-t">Videografi</span>
         <span class="use-d">Video jelas &amp; stabil</span>
       </span>
@@ -1085,7 +1126,7 @@ footer a {
     <label class="use-card">
       <input type="radio" name="guna" value="gaming">
       <span class="use-body">
-        <span class="use-ico">🎮</span>
+        <span class="use-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8h11a4 4 0 0 1 3.8 3l1 4.1a2.5 2.5 0 0 1-4.1 2.4l-2.1-1.8H7.9l-2.1 1.8a2.5 2.5 0 0 1-4.1-2.4l1-4.1a4 4 0 0 1 3.8-3Z"/><path d="M7 10.5v4M5 12.5h4M16.5 11.5h.01M18.5 14h.01"/></svg></span>
         <span class="use-t">Gaming</span>
         <span class="use-d">Laju, lancar &amp; tak panas</span>
       </span>
@@ -1094,7 +1135,7 @@ footer a {
     <label class="use-card">
       <input type="radio" name="guna" value="multi">
       <span class="use-body">
-        <span class="use-ico">🗂️</span>
+        <span class="use-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.2"/><rect x="13" y="3" width="8" height="8" rx="1.2"/><rect x="3" y="13" width="8" height="8" rx="1.2"/><rect x="13" y="13" width="8" height="8" rx="1.2"/></svg></span>
         <span class="use-t">Multitasking</span>
         <span class="use-d">Banyak app serentak</span>
       </span>
@@ -1103,7 +1144,7 @@ footer a {
     <label class="use-card">
       <input type="radio" name="guna" value="edit">
       <span class="use-body">
-        <span class="use-ico">✂️</span>
+        <span class="use-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="m8 7.5 12 11M8 16.5l5-5M14 9l6-6"/></svg></span>
         <span class="use-t">Edit Video/Foto</span>
         <span class="use-d">Edit terus atas phone</span>
       </span>
@@ -1112,7 +1153,7 @@ footer a {
     <label class="use-card">
       <input type="radio" name="guna" value="kedua">
       <span class="use-body">
-        <span class="use-ico">📞</span>
+        <span class="use-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16.5v3a1.5 1.5 0 0 1-1.65 1.5A18.4 18.4 0 0 1 11.3 18a18 18 0 0 1-5.6-5.6 18.4 18.4 0 0 1-3-8.1A1.5 1.5 0 0 1 4.2 2.7h3a1.5 1.5 0 0 1 1.5 1.3c.1 1 .4 2 .7 2.9a1.5 1.5 0 0 1-.3 1.6L7.8 9.8a14.5 14.5 0 0 0 6.4 6.4l1.3-1.3a1.5 1.5 0 0 1 1.6-.3c.9.3 1.9.6 2.9.7a1.5 1.5 0 0 1 1 1.2Z"/></svg></span>
         <span class="use-t">Phone kedua</span>
         <span class="use-d">Jimat duit, janji berfungsi</span>
       </span>
@@ -1121,7 +1162,7 @@ footer a {
     <label class="use-card">
       <input type="radio" name="guna" value="anak">
       <span class="use-body">
-        <span class="use-ico">🧒</span>
+        <span class="use-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span>
         <span class="use-t">Phone anak</span>
         <span class="use-d">Tahan lasak &amp; berpatutan</span>
       </span>
@@ -1216,11 +1257,13 @@ footer a {
       </button>
 
       <button class="btn btn-ghost" id="shareBtn">
-        📤 Kongsi Keputusan
+        <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg>
+        Kongsi Keputusan
       </button>
 
       <button class="btn btn-ghost" id="linkBtn">
-        🔗 Salin Pautan
+        <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l3.1-3.1a4.5 4.5 0 0 0-6.4-6.4l-1.8 1.8"/><path d="M14 10.5a4.5 4.5 0 0 0-6.4 0l-3.1 3.1a4.5 4.5 0 0 0 6.4 6.4l1.8-1.8"/></svg>
+        Salin Pautan
       </button>
     </div>
 
@@ -7545,8 +7588,10 @@ function seriesInfo(p) {
     if ((m = n.match(/^(\d+)/i))) set(`REDMAGIC ${m[1]}`);
   }
 
+  // Tarikh penuh hanya digunakan secara dalaman untuk susunan model terbaru.
+  // Paparan kepada pengguna sentiasa tahun sahaja.
   const date = p.launchDate || `${p.y || 1900}-01-01`;
-  const yearLabel = p.launchDate ? p.launchDate.slice(0, 4) : String(p.y || 'Tahun tidak diketahui');
+  const yearLabel = String(p.y || (p.launchDate ? p.launchDate.slice(0, 4) : 'Tahun tidak diketahui'));
   return { key: `${p.brand}|${label.toLowerCase()}`, label, date, dateLabel: yearLabel };
 }
 
@@ -7993,7 +8038,7 @@ const USAGES = [
   {
     id: 'harian',
     l: 'Guna Harian',
-    i: '📱',
+    i: 'smartphone',
     d: 'Bateri, skrin & kelajuan asas',
     pw: 1,
     rows: [
@@ -8013,7 +8058,7 @@ const USAGES = [
   {
     id: 'foto',
     l: 'Fotografi',
-    i: '📷',
+    i: 'camera',
     d: 'Gambar cantik & zoom jauh',
     pw: 1,
     rows: [
@@ -8041,7 +8086,7 @@ const USAGES = [
   {
     id: 'video',
     l: 'Videografi',
-    i: '🎬',
+    i: 'video',
     d: 'Rakaman video & stabilisasi',
     pw: 1,
     rows: [
@@ -8069,7 +8114,7 @@ const USAGES = [
   {
     id: 'gaming',
     l: 'Gaming',
-    i: '🎮',
+    i: 'gamepad',
     d: 'Laju, lancar & tak panas',
     pw: 1,
     rows: [
@@ -8084,7 +8129,7 @@ const USAGES = [
   {
     id: 'multi',
     l: 'Multitasking',
-    i: '🗂️',
+    i: 'grid',
     d: 'Banyak app serentak',
     pw: 1,
     rows: [
@@ -8098,7 +8143,7 @@ const USAGES = [
   {
     id: 'edit',
     l: 'Edit Video/Foto',
-    i: '✂️',
+    i: 'scissors',
     d: 'Edit terus atas phone',
     pw: 1,
     rows: [
@@ -8116,7 +8161,7 @@ const USAGES = [
   {
     id: 'kedua',
     l: 'Phone kedua',
-    i: '📞',
+    i: 'phone',
     d: 'Jimat duit, janji berfungsi',
     pw: 1.8,
     rows: [
@@ -8134,7 +8179,7 @@ const USAGES = [
   {
     id: 'anak',
     l: 'Phone anak',
-    i: '🧒',
+    i: 'user-round',
     d: 'Tahan lasak & berpatutan',
     pw: 2.5,
     rows: [
@@ -8328,7 +8373,8 @@ function makeCombo(inputId, listId) {
       const modelName = document.createElement('span');
       modelName.textContent = p.n;
       const modelMeta = document.createElement('small');
-      modelMeta.textContent = `${info.dateLabel} · ${rm(p.rm)}`;
+      // Jangan paparkan hari atau bulan; tahun sahaja pada senarai telefon.
+      modelMeta.textContent = `${String(p.y || info.dateLabel)} · ${rm(p.rm)}`;
       li.append(modelName, modelMeta);
 
       li.addEventListener('pointerdown', e => {
@@ -8510,9 +8556,9 @@ function countTo(el, to) {
 const meta = p => `${p.y} · ${p.chip || 'CPU tidak disahkan'} · ${rm(p.rm)}`;
 
 const ICON = {
-  good: '✅',
-  warn: '⚠️',
-  bad: '❌'
+  good: '✓',
+  warn: '!',
+  bad: '✕'
 };
 
 function renderSpecs(o, n, u, ev) {
@@ -8595,15 +8641,19 @@ function renderAll(scroll) {
   const first = res.hidden;
   res.hidden = false;
 
+  const track = $('.track');
   if (first) {
     pin.style.left = '0%';
+    track.style.setProperty('--score-fill', '0%');
     void pin.offsetWidth;
   }
 
   pin.hidden = ev.score == null;
   $('#meter').hidden = ev.score == null;
   $('#shareBtn').disabled = ev.score == null;
-  pin.style.left = (ev.score == null ? 0 : ev.score) + '%';
+  const scorePosition = ev.score == null ? 0 : ev.score;
+  pin.style.left = scorePosition + '%';
+  track.style.setProperty('--score-fill', scorePosition + '%');
 
   $('#meter').setAttribute('aria-valuenow', ev.score == null ? 0 : ev.score);
   $('#meter').setAttribute(
@@ -8620,7 +8670,7 @@ function renderAll(scroll) {
   $('#reasons').innerHTML = (ev.score == null ? [{k:'warn',x:'Tiada metrik setara untuk kategori ini. Sila lihat jadual spesifikasi.'}] : reasons(o, n, u, ev))
     .map(r => `
       <li class="${r.k}">
-        ${r.k === 'note' ? '' : `<span aria-hidden="true">${ICON[r.k]}</span>`}
+        ${r.k === 'note' ? '' : `<span class="reason-status ${r.k}" aria-hidden="true">${ICON[r.k]}</span>`}
         <span>${r.x}</span>
       </li>
     `)
@@ -8747,7 +8797,7 @@ $('#linkBtn').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(location.href);
 
-    toast('Pautan disalin! Tampal dalam bio atau komen TikTok 🔗');
+    toast('Pautan disalin! Tampal dalam bio atau komen TikTok.');
   } catch(e) {
     prompt('Salin pautan ini:', location.href);
   }
