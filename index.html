@@ -1246,7 +1246,7 @@ footer a {
     </div>
 
     <p class="fine">
-      Skor ialah anggaran daripada data yang ada. Harga model lama mungkin merujuk kepada RRP pelancaran; model semasa menggunakan harga e-Store yang disenaraikan. Tarikh tepat dipaparkan apabila sumber rasmi mengesahkannya; jika tidak, tahun pelancaran digunakan. Semak stok dan varian sebelum membeli.
+      Skor ialah anggaran daripada data yang ada. Harga model lama mungkin merujuk kepada RRP pelancaran; model semasa menggunakan harga e-Store yang disenaraikan. Tahun pelancaran sahaja dipaparkan untuk setiap model. Semak stok dan varian sebelum membeli.
     </p>
   </section>
 </main>
@@ -1257,7 +1257,7 @@ footer a {
       <strong>© <span id="year"></span> Shane4K</strong>
 
       <p>
-        Data dan harga ialah anggaran dan mungkin berubah. Harga iQOO lama menggunakan RRP pelancaran Malaysia; harga promosi model yang masih dijual merujuk paparan rasmi sekitar 5–6 Disember 2026 jika dinyatakan. Tarikh pelancaran tepat dipaparkan apabila disahkan; model lama lain menggunakan tahun pelancaran. Skor ialah panduan, bukan keputusan ujian penanda aras. Semak laman rasmi sebelum membeli.
+        Data dan harga ialah anggaran dan mungkin berubah. Harga iQOO lama menggunakan RRP pelancaran Malaysia; harga promosi model yang masih dijual merujuk paparan rasmi sekitar 5–6 Disember 2026 jika dinyatakan. Tahun pelancaran sahaja dipaparkan dalam senarai model. Skor ialah panduan, bukan keputusan ujian penanda aras. Semak laman rasmi sebelum membeli.
         Sumber: <a href="https://www.gsmarena.com/" target="_blank" rel="noopener noreferrer"><strong>GSMArena</strong></a>,
         <a href="https://nanoreview.net/en/phone-compare" target="_blank" rel="noopener noreferrer"><strong>NanoReview</strong></a>
         dan <a href="https://www.dxomark.com/smartphones/" target="_blank" rel="noopener noreferrer"><strong>DXOMARK</strong></a> (kamera).
@@ -7338,6 +7338,106 @@ for (const model of LATE_2026_MALAYSIA_ADDITIONS) {
 }
 
 // Exact Malaysian first-availability / launch dates checked against official or local launch sources.
+/* Price refresh MY — 6 Dec 2026.
+   Current official-store pricing is used where a live Malaysian listing is
+   available. For discontinued models, the Malaysian launch RRP is retained.
+*/
+const PRICE_REFRESH_MY = [
+  // Apple Malaysia live store prices
+  {brand:'Apple', n:'Apple iPhone 18 Pro Max', rm:5999, priceNote:'Apple Malaysia e-Store · 256GB · harga rujukan semasa, semakan 6 Dis 2026', priceSource:'https://www.apple.com/my/shop/buy-iphone'},
+  {brand:'Apple', n:'Apple iPhone 18 Pro', rm:5499, priceNote:'Apple Malaysia e-Store · 256GB · harga rujukan semasa, semakan 6 Dis 2026', priceSource:'https://www.apple.com/my/shop/buy-iphone'},
+  {brand:'Apple', n:'Apple iPhone Air', rm:5299, priceNote:'Apple Malaysia e-Store · harga bermula RM5,299, semakan 6 Dis 2026', priceSource:'https://www.apple.com/my/shop/buy-iphone'},
+  {brand:'Apple', n:'Apple iPhone 17', rm:4299, priceNote:'Apple Malaysia e-Store · harga bermula RM4,299, semakan 6 Dis 2026', priceSource:'https://www.apple.com/my/shop/buy-iphone'},
+  {brand:'Apple', n:'Apple iPhone 16', rm:3799, priceNote:'Apple Malaysia e-Store · harga bermula RM3,799, semakan 6 Dis 2026', priceSource:'https://www.apple.com/my/shop/buy-iphone'},
+
+  // Nothing Malaysia live store prices
+  {brand:'Nothing', n:'Nothing Phone (4b)', rm:1499, priceNote:'Nothing Malaysia e-Store · RM1,499 (harga senarai RM1,599), semakan 6 Dis 2026', priceSource:'https://my.nothing.tech/collections/phones'},
+  {brand:'Nothing', n:'Nothing Phone (4a) Pro', rm:2499, priceNote:'Nothing Malaysia e-Store · RM2,499, semakan 6 Dis 2026', priceSource:'https://my.nothing.tech/collections/phones'},
+  {brand:'Nothing', n:'Nothing Phone (4a)', rm:2199, priceNote:'Nothing Malaysia e-Store · RM2,199, semakan 6 Dis 2026', priceSource:'https://my.nothing.tech/collections/phones'},
+  {brand:'Nothing', n:'Nothing Phone (3)', rm:2999, priceNote:'Nothing Malaysia e-Store · RM2,999, semakan 6 Dis 2026', priceSource:'https://my.nothing.tech/collections/phones'},
+  {brand:'Nothing', n:'Nothing Phone (3a) Pro', rm:1799, priceNote:'Nothing Malaysia e-Store · RM1,799 (harga senarai RM1,999), semakan 6 Dis 2026', priceSource:'https://my.nothing.tech/collections/phones'},
+  {brand:'Nothing', n:'Nothing Phone (3a)', rm:1499, priceNote:'Nothing Malaysia e-Store · RM1,499 (harga senarai RM1,699), semakan 6 Dis 2026', priceSource:'https://my.nothing.tech/collections/phones'},
+
+  // OPPO Malaysia official store prices
+  {brand:'OPPO', n:'OPPO Find X10', rm:4999, priceNote:'OPPO Malaysia e-Store · harga bermula RM4,999, semakan 6 Dis 2026', priceSource:'https://www.oppo.com/my/store'},
+  {brand:'OPPO', n:'OPPO A7 Pro Max 5G', rm:2299, priceNote:'OPPO Malaysia e-Store · RM2,299 (harga senarai RM2,499), semakan 6 Dis 2026', priceSource:'https://www.oppo.com/my/store'},
+  {brand:'OPPO', n:'OPPO A7 Pro 5G', rm:1599, priceNote:'OPPO Malaysia e-Store · RM1,599 (harga senarai RM1,699), semakan 6 Dis 2026', priceSource:'https://www.oppo.com/my/store'},
+  {brand:'OPPO', n:'OPPO Reno15 Pro 5G', rm:3299, priceNote:'OPPO Malaysia e-Store · harga Disember yang disenaraikan RM3,299, semakan 6 Dis 2026', priceSource:'https://www.oppo.com/my/store'},
+  {brand:'OPPO', n:'OPPO Reno16 5G', rm:2399, priceNote:'OPPO Malaysia e-Store · RM2,399 (harga senarai RM2,699), semakan 6 Dis 2026', priceSource:'https://www.oppo.com/my/store'},
+  {brand:'OPPO', n:'OPPO Reno16 F 5G', rm:1799, priceNote:'OPPO Malaysia e-Store · RM1,799 (harga senarai RM1,999), semakan 6 Dis 2026', priceSource:'https://www.oppo.com/my/store'},
+
+  // Xiaomi / POCO Malaysia live-store prices
+  {brand:'POCO', n:'POCO F8 Ultra', rm:2999, priceNote:'Xiaomi Malaysia e-Store · RM2,999 (harga senarai RM3,299), semakan 6 Dis 2026', priceSource:'https://www.mi.com/my/poco/'},
+  {brand:'POCO', n:'POCO F8 Pro', rm:2399, priceNote:'Xiaomi Malaysia e-Store · RM2,399 (harga senarai RM2,899), semakan 6 Dis 2026', priceSource:'https://www.mi.com/my/poco/'},
+  {brand:'POCO', n:'POCO F9 Ultra', rm:3399, priceNote:'Xiaomi Malaysia e-Store · RM3,399 (harga senarai RM3,799), semakan 6 Dis 2026', priceSource:'https://www.mi.com/my/poco/'},
+  {brand:'POCO', n:'POCO F9 Pro', rm:2699, priceNote:'Xiaomi Malaysia e-Store · RM2,699 (harga senarai RM3,299), semakan 6 Dis 2026', priceSource:'https://www.mi.com/my/poco/'},
+  {brand:'POCO', n:'POCO X8 Pro Max', rm:2399, priceNote:'Xiaomi Malaysia e-Store · RM2,399 (harga senarai RM2,699), semakan 6 Dis 2026', priceSource:'https://www.mi.com/my/poco/'},
+  {brand:'POCO', n:'POCO X8 Pro', rm:1799, priceNote:'Xiaomi Malaysia e-Store · RM1,799 (harga senarai RM1,999), semakan 6 Dis 2026', priceSource:'https://www.mi.com/my/poco/'},
+  {brand:'POCO', n:'POCO X8', rm:1499, priceNote:'Xiaomi Malaysia e-Store · RM1,499 (harga senarai RM1,599), semakan 6 Dis 2026', priceSource:'https://www.mi.com/my/poco/'},
+  {brand:'POCO', n:'POCO X8s', rm:1499, priceNote:'Xiaomi Malaysia e-Store · RM1,499 (harga senarai RM1,699), semakan 6 Dis 2026', priceSource:'https://www.mi.com/my/poco/'},
+  {brand:'POCO', n:'POCO M8 Pro 5G', rm:1159, priceNote:'Xiaomi Malaysia e-Store · RM1,159 (harga senarai RM1,199), semakan 6 Dis 2026', priceSource:'https://www.mi.com/my/poco/'},
+  {brand:'POCO', n:'POCO M8 5G', rm:1099, priceNote:'Xiaomi Malaysia e-Store · RM1,099 (harga senarai RM1,199), semakan 6 Dis 2026', priceSource:'https://www.mi.com/my/poco/'},
+  {brand:'POCO', n:'POCO C81 Pro', rm:679, priceNote:'Xiaomi Malaysia e-Store · RM679 (harga senarai RM699), semakan 6 Dis 2026', priceSource:'https://www.mi.com/my/poco/'},
+
+  // iQOO legacy Malaysia launch prices: RRP, not used-market prices.
+  {brand:'iQOO', n:'iQOO Z7 5G', rm:1299, priceNote:'RRP pelancaran Malaysia: 8GB+128GB RM1,299; 12GB+256GB RM1,499. Model lama; harga ini ialah rujukan pelancaran, bukan harga jualan semasa.', priceSource:'https://www.iqoo.com/my/products/param/z7'},
+  {brand:'iQOO', n:'iQOO Z7x 5G', rm:999, priceNote:'RRP pelancaran Malaysia: 8GB+128GB RM999; 8GB+256GB RM1,099. Model lama; harga ini ialah rujukan pelancaran, bukan harga jualan semasa.', priceSource:'https://www.iqoo.com/my/products/param/z7x'},
+  {brand:'iQOO', n:'iQOO 12', rm:3399, priceNote:'RRP pelancaran Malaysia: 16GB+512GB RM3,399. Model lama; harga ini ialah rujukan pelancaran, bukan harga jualan semasa.', priceSource:'https://www.lowyat.net/2023/312269/iqoo-12-malaysia/'},
+  {brand:'iQOO', n:'iQOO Z9 5G', rm:1399, priceNote:'RRP pelancaran Malaysia: 8GB+256GB RM1,399; 12GB+256GB RM1,499. Model lama; harga ini ialah rujukan pelancaran, bukan harga jualan semasa.', priceSource:'https://soyacincau.com/2024/05/10/iqoo-z9-z9x-malaysia-price-launch-specs-official/'},
+  {brand:'iQOO', n:'iQOO Z9x 5G', rm:999, priceNote:'RRP pelancaran Malaysia: 8GB+128GB RM999; 8GB+256GB RM1,099; 12GB+256GB RM1,199. Model lama; harga ini ialah rujukan pelancaran, bukan harga jualan semasa.', priceSource:'https://soyacincau.com/2024/05/10/iqoo-z9-z9x-malaysia-price-launch-specs-official/'},
+
+  // HONOR Malaysia reference prices checked against the refreshed Malaysia price catalogue.
+  {brand:'HONOR', n:'HONOR 600 Pro', rm:3099, priceNote:'Harga rujukan asal Malaysia · 12GB+256GB · TechNave menyenaraikan dari RM3,099 (semakan 6 Dis 2026)', priceSource:'https://technave.com/index.php?app=gadget&cate_id=107'},
+  {brand:'HONOR', n:'HONOR 600', rm:2599, priceNote:'Harga rujukan asal Malaysia · 12GB+512GB · TechNave menyenaraikan dari RM2,599 (semakan 6 Dis 2026)', priceSource:'https://technave.com/index.php?app=gadget&cate_id=107'},
+  {brand:'HONOR', n:'HONOR X7d 5G', rm:799, priceNote:'Harga rujukan Malaysia · TechNave menyenaraikan dari RM799; bukan harga pasaran terpakai', priceSource:'https://technave.com/index.php?app=gadget&cate_id=107'},
+  {brand:'HONOR', n:'HONOR X8a', rm:699, priceNote:'Harga rujukan Malaysia · TechNave menyenaraikan dari RM699 (kemas kini 10 Mei 2025); bukan harga pasaran terpakai', priceSource:'https://technave.com/index.php?app=gadget&cate_id=107'}
+];
+for (const update of PRICE_REFRESH_MY) {
+  const model = PH.find(p => p.brand === update.brand && norm(p.n) === norm(update.n));
+  if (model) Object.assign(model, update);
+}
+
+// Two iQOO imports never had an official Malaysian launch or Malaysian RRP.
+// Keep this catalogue Malaysia-official-only instead of showing an unverified price.
+for (let i = PH.length - 1; i >= 0; i--) {
+  if (PH[i].brand === 'iQOO' && ['iQOO Neo 10 Pro (China)', 'iQOO Neo 10R'].includes(PH[i].n)) PH.splice(i, 1);
+}
+
+// Price-source links for Malaysian catalogue / live-store references that were missing one.
+const BRAND_PRICE_SOURCES_MY = {
+  Apple: 'https://www.apple.com/my/shop/buy-iphone',
+  Samsung: 'https://news.samsung.com/my/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet',
+  Huawei: 'https://consumer.huawei.com/my/phones/',
+  Infinix: 'https://my.infinixmobility.com/smartphones',
+  Nothing: 'https://my.nothing.tech/collections/phones',
+  OPPO: 'https://www.oppo.com/my/store',
+  POCO: 'https://www.mi.com/my/poco/',
+  Redmi: 'https://www.mi.com/my/store',
+  Xiaomi: 'https://www.mi.com/my/store',
+  vivo: 'https://shop.vivo.com/my/products/phone/',
+  HONOR: 'https://technave.com/index.php?app=gadget&cate_id=107',
+  realme: 'https://technave.com/gadgets/Realme-Mobile-Phone-Price-Malaysia-113.html',
+  TECNO: 'https://www.tecno-mobile.com/my/phones/'
+};
+for (const p of PH) {
+  if (p.rm != null && !p.priceSource && BRAND_PRICE_SOURCES_MY[p.brand]) {
+    // Brand catalogue links are a price cross-check, not a claim that the model is still in stock.
+    p.priceSource = BRAND_PRICE_SOURCES_MY[p.brand];
+  }
+}
+
+
+// Pastikan semua model berharga memaparkan asas harga yang jelas.
+// Nilai ini ialah rujukan Malaysia; ia bukan jaminan harga promosi atau stok semasa.
+for (const p of PH) {
+  if (p.rm != null && !p.priceNote) {
+    p.priceNote = p.y && p.y <= 2024
+      ? 'Harga rujukan Malaysia · model lama; lazimnya RRP pelancaran, bukan harga pasaran terpakai atau jaminan harga semasa.'
+      : 'Harga rujukan Malaysia · tertakluk kepada varian, promosi dan stok semasa.';
+  }
+}
+
+
 const EXACT_MALAYSIA_RELEASE_DATES = [
   { brand: 'Apple', test: /^Apple iPhone 18(?:\s|$)/i, date: '2026-09-18' },
   { brand: 'Apple', test: /^Apple iPhone 17(?:\s|$)/i, date: '2025-09-19' },
@@ -7446,7 +7546,7 @@ function seriesInfo(p) {
   }
 
   const date = p.launchDate || `${p.y || 1900}-01-01`;
-  const yearLabel = p.launchDate ? new Intl.DateTimeFormat('ms-MY', { day:'numeric', month:'short', year:'numeric', timeZone:'UTC' }).format(new Date(`${p.launchDate}T00:00:00Z`)) : String(p.y || 'Tarikh tidak diketahui');
+  const yearLabel = p.launchDate ? p.launchDate.slice(0, 4) : String(p.y || 'Tahun tidak diketahui');
   return { key: `${p.brand}|${label.toLowerCase()}`, label, date, dateLabel: yearLabel };
 }
 
