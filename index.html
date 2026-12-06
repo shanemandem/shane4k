@@ -301,7 +301,7 @@ a {
   width: 100%;
   font: inherit;
   font-size: 1rem;
-  padding: .85rem 3rem .85rem 1rem;
+  padding: .85rem 5.6rem .85rem 1rem;
   border: 1px solid var(--border);
   border-radius: 6px;
   background: var(--surface);
@@ -326,6 +326,72 @@ a {
 .combo-toggle:hover {
   background: var(--soft);
   color: var(--text);
+}
+
+.combo-clear {
+  position: absolute;
+  right: 2.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.combo-clear:hover {
+  background: var(--soft);
+  color: var(--primary);
+}
+
+.combo-clear svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+
+.combo-clear[hidden] { display: none !important; }
+
+
+.spec-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .6rem 1rem;
+  margin: .9rem 0 .7rem;
+}
+
+.diff-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--text);
+  font-size: .9rem;
+  font-weight: 650;
+  cursor: pointer;
+  user-select: none;
+}
+
+.diff-toggle input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+#diffSummary {
+  color: var(--muted);
+  font-size: .8rem;
 }
 
 .combo input::placeholder {
@@ -983,8 +1049,9 @@ footer a {
 .how{margin:.2rem 0 .8rem;font-size:.92rem;color:var(--muted)}
 .how summary{cursor:pointer;font-weight:600;color:var(--text);padding:.3rem 0}
 .how p{margin:.5rem 0}
-.btn-primary[type=submit]{width:100%}
-@media(min-width:720px){.btn-primary[type=submit]{width:auto;min-width:14rem}}
+@media(max-width:520px){
+  .spec-controls { align-items: flex-start; }
+}
 </style>
 </head>
 
@@ -1049,6 +1116,9 @@ footer a {
             placeholder="Cari phone awak sekarang, cth: iPhone 13"
           >
 
+          <button class="combo-clear" type="button" aria-label="Kosongkan phone sekarang" title="Kosongkan carian" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
           <button
             class="combo-toggle"
             type="button"
@@ -1078,6 +1148,9 @@ footer a {
             placeholder="Cari phone yang nak dibeli, cth: iPhone 17 Pro"
           >
 
+          <button class="combo-clear" type="button" aria-label="Kosongkan phone untuk dibeli" title="Kosongkan carian" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
           <button
             class="combo-toggle"
             type="button"
@@ -1091,6 +1164,7 @@ footer a {
       </div>
 
       </div>
+
 
       <fieldset class="uses">
         <legend>Tukar phone untuk?</legend>
@@ -1173,9 +1247,6 @@ footer a {
 
       <p class="err" id="err" role="alert"></p>
 
-      <button class="btn btn-primary" type="submit">
-        Bandingkan
-      </button>
     </form>
   </section>
 
@@ -1283,6 +1354,13 @@ footer a {
       <p class="note" id="modelSources"></p>
       <div class="sum" id="specSum"></div>
 
+      <div class="spec-controls">
+        <label class="diff-toggle" for="diffOnly">
+          <input type="checkbox" id="diffOnly">
+          <span>Tunjuk beza sahaja</span>
+        </label>
+        <span id="diffSummary" aria-live="polite"></span>
+      </div>
       <div class="tbl">
         <table id="specTable"></table>
       </div>
@@ -8314,6 +8392,11 @@ function makeCombo(inputId, listId) {
   const input = document.getElementById(inputId);
   const list = document.getElementById(listId);
   const toggle = input.parentElement.querySelector('.combo-toggle');
+  const clearButton = input.parentElement.querySelector('.combo-clear');
+
+  const syncClearButton = () => {
+    clearButton.hidden = !input.value;
+  };
 
   const api = {
     input,
@@ -8414,11 +8497,21 @@ function makeCombo(inputId, listId) {
     api.selected = p;
     input.value = p.n;
     input.removeAttribute('aria-invalid');
+    syncClearButton();
     close();
-    if (state) {
-      const o = c1.resolve(), n = c2.resolve();
-      if (o && n) { run(false); if (o.id === n.id) res.hidden = true; }
+
+    // Selepas kedua-dua model dipilih, terus kira dan paparkan keputusan.
+    const o = c1.resolve(), n = c2.resolve();
+    if (o && n) {
+      if (o.id === n.id) {
+        state = null;
+        res.hidden = true;
+        $('#err').textContent = 'Dua-dua phone sama. Pilih model lain untuk dibandingkan.';
+      } else {
+        run(true); // Paparkan keputusan sebaik sahaja pilihan kedua selesai.
+      }
     }
+
     if (inputId === 'q1') c2.input.focus();
   }
 
@@ -8426,6 +8519,7 @@ function makeCombo(inputId, listId) {
   api.set = p => {
     api.selected = p;
     input.value = p.n;
+    syncClearButton();
   };
 
   api.resolve = () => {
@@ -8445,7 +8539,12 @@ function makeCombo(inputId, listId) {
 
   input.addEventListener('input', () => {
     api.selected = null;
-    if (state) res.hidden = true;
+    syncClearButton();
+    if (state || !res.hidden) {
+      state = null;
+      res.hidden = true;
+      $('#err').textContent = '';
+    }
     if (input.value.trim()) draw(); else close();
   });
 
@@ -8455,6 +8554,23 @@ function makeCombo(inputId, listId) {
 
   input.addEventListener('blur', () => {
     blurTimer = setTimeout(close, 200);
+  });
+
+  clearButton.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse') e.preventDefault();
+  });
+
+  clearButton.addEventListener('click', () => {
+    clearTimeout(blurTimer);
+    api.selected = null;
+    input.value = '';
+    input.removeAttribute('aria-invalid');
+    syncClearButton();
+    close();
+    state = null;
+    res.hidden = true;
+    $('#err').textContent = '';
+    input.focus();
   });
 
   toggle.addEventListener('pointerdown', e => {
@@ -8509,11 +8625,12 @@ $('#swapBtn').addEventListener('click', () => {
   const second = { value: c2.input.value, selected: c2.selected };
   c1.input.value = second.value; c1.selected = second.selected;
   c2.input.value = first.value; c2.selected = first.selected;
+  c1.input.parentElement.querySelector('.combo-clear').hidden = !c1.input.value;
+  c2.input.parentElement.querySelector('.combo-clear').hidden = !c2.input.value;
   c1.close(); c2.close();
-  if (state) {
-    const o = c1.resolve(), n = c2.resolve();
-    if (o && n) { run(false); if (o.id === n.id) res.hidden = true; }
-  }
+  const o = c1.resolve(), n = c2.resolve();
+  if (o && n && o.id !== n.id) run(false);
+  else { state = null; res.hidden = true; }
 });
 
 /* Keputusan */
@@ -8570,8 +8687,10 @@ function renderSpecs(o, n, u, ev) {
     let cn = '';
 
     let srO = '', srN = '';
+    let isSame = false;
     const sameNumericSpec = ['bateriMah','hz'].includes(r.id) && Number.isFinite(r.so) && Number.isFinite(r.sn) && r.so === r.sn;
     if (r.ko && r.kn && (sameNumericSpec || String(r.vo).trim() === String(r.vn).trim())) {
+      isSame = true;
       co = cn = 'equal';
       srO = srN = ' <span class="sr-only">(sama)</span>';
     } else if (r.availability) {
@@ -8587,7 +8706,7 @@ function renderSpecs(o, n, u, ev) {
     }
 
     return `
-      <tr>
+      <tr${isSame ? ' class="spec-same"' : ''}>
         <th scope="row">${r.m.l}</th>
         <td class="${co}">${String(r.vo).replace(/tidak disahkan/gi, '-')} ${srO}</td>
         <td class="${cn}">${String(r.vn).replace(/tidak disahkan/gi, '-')} ${srN}</td>
@@ -8618,7 +8737,29 @@ function renderSpecs(o, n, u, ev) {
     </thead>
     <tbody>${body}</tbody>
   `;
+
+  applyDifferencesOnly();
 }
+
+function applyDifferencesOnly() {
+  const enabled = $('#diffOnly').checked;
+  const rows = [...$('#specTable').querySelectorAll('tbody tr')];
+  let sameCount = 0;
+  let differentCount = 0;
+
+  rows.forEach(row => {
+    const same = row.classList.contains('spec-same');
+    if (same) sameCount++; else differentCount++;
+    row.hidden = enabled && same;
+  });
+
+  $('#diffSummary').textContent = enabled
+    ? (differentCount ? `${differentCount} perbezaan dipaparkan` : 'Tiada perbezaan spesifikasi yang dikenal pasti')
+    : `${rows.length} spesifikasi · ${sameCount} sama`;
+}
+
+$('#diffOnly').addEventListener('change', applyDifferencesOnly);
+
 
 
 function renderAll(scroll) {
@@ -8743,15 +8884,18 @@ function run(scroll) {
 }
 
 $('#cmp').addEventListener('submit', e => {
+  // Perbandingan dikira automatik apabila kedua-dua telefon telah dipilih.
   e.preventDefault();
-  run(true);
 });
 
 document
   .querySelectorAll('input[name=guna]')
   .forEach(r => {
     r.addEventListener('change', () => {
-      if (state && !res.hidden && c1.resolve()?.id === state.o.id && c2.resolve()?.id === state.n.id) renderAll(false);
+      const o = c1.resolve(), n = c2.resolve();
+      if (o && n && o.id !== n.id) {
+        run(false); // Kemas kini skor serta-merta tanpa mengubah kedudukan halaman.
+      }
     });
   });
 
