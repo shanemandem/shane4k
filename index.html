@@ -375,6 +375,18 @@ a {
   cursor: default;
   color: var(--muted);
 }
+.combo li.brand-heading {
+  font-weight: 800;
+  color: var(--text);
+  border-bottom: 1px solid var(--card-border);
+  margin-top: .15rem;
+}
+.combo li.series-heading {
+  padding-left: 1.25rem;
+  font-weight: 700;
+  color: var(--primary);
+  font-size: .86rem;
+}
 
 .vs {
   text-align: center;
@@ -1235,7 +1247,7 @@ footer a {
     </div>
 
     <p class="fine">
-      Skor ialah anggaran daripada data yang ada. Harga model lama mungkin merujuk kepada RRP pelancaran; model semasa menggunakan harga e-Store yang disenaraikan. Semak stok dan varian sebelum membeli.
+      Skor ialah anggaran daripada data yang ada. Harga model lama mungkin merujuk kepada RRP pelancaran; model semasa menggunakan harga e-Store yang disenaraikan. Tarikh tepat dipaparkan apabila sumber rasmi mengesahkannya; jika tidak, tahun pelancaran digunakan. Semak stok dan varian sebelum membeli.
     </p>
   </section>
 </main>
@@ -1246,14 +1258,14 @@ footer a {
       <strong>© <span id="year"></span> Shane4K</strong>
 
       <p>
-        Data dan harga ialah anggaran dan mungkin berubah. Harga iQOO lama menggunakan RRP pelancaran Malaysia; harga model yang masih dijual menggunakan paparan e-Store Malaysia pada 5 Disember 2026 jika dinyatakan. Skor ialah panduan, bukan keputusan ujian penanda aras. Semak laman rasmi sebelum membeli.
+        Data dan harga ialah anggaran dan mungkin berubah. Harga iQOO lama menggunakan RRP pelancaran Malaysia; harga promosi model yang masih dijual merujuk paparan rasmi sekitar 5–6 Disember 2026 jika dinyatakan. Tarikh pelancaran tepat dipaparkan apabila disahkan; model lama lain menggunakan tahun pelancaran. Skor ialah panduan, bukan keputusan ujian penanda aras. Semak laman rasmi sebelum membeli.
         Sumber: <a href="https://www.gsmarena.com/" target="_blank" rel="noopener noreferrer"><strong>GSMArena</strong></a>,
         <a href="https://nanoreview.net/en/phone-compare" target="_blank" rel="noopener noreferrer"><strong>NanoReview</strong></a>
         dan <a href="https://www.dxomark.com/smartphones/" target="_blank" rel="noopener noreferrer"><strong>DXOMARK</strong></a> (kamera).
         Rujukan tambahan: <a href="https://www.phonearena.com/phones/benchmarks/performance" target="_blank" rel="noopener noreferrer">PhoneArena</a>, <a href="https://www.devicespecifications.com/en/" target="_blank" rel="noopener noreferrer">DeviceSpecifications</a> dan <a href="https://technave.com/" target="_blank" rel="noopener noreferrer">TechNave</a>.
       </p>
       <p class="source-disclaimer">
-        <strong>* Nota:</strong> Harga dan spesifikasi dikumpulkan daripada laman rasmi pengeluar serta sumber rujukan pihak ketiga seperti GSMArena, TechNave dan laman teknologi lain. Bagi iQOO, harga RRP pelancaran digunakan untuk model lama yang tiada harga rasmi semasa; model yang masih disenaraikan menggunakan harga vivo Official E-Store Malaysia yang dirujuk pada 5 Disember 2026. Harga promosi, stok dan varian boleh berubah. Semak maklumat terkini dengan pengeluar atau penjual rasmi sebelum membeli.
+        <strong>* Nota:</strong> Harga dan spesifikasi dikumpulkan daripada laman rasmi pengeluar serta sumber rujukan pihak ketiga seperti GSMArena, TechNave dan laman teknologi lain. Bagi iQOO, harga RRP pelancaran digunakan untuk model lama yang tiada harga rasmi semasa; model yang masih disenaraikan menggunakan harga e-Store rasmi Malaysia yang dirujuk sekitar 5–6 Disember 2026. Harga promosi, stok dan varian boleh berubah. Semak maklumat terkini dengan pengeluar atau penjual rasmi sebelum membeli.
       </p>
     </div>
 
@@ -7145,7 +7157,315 @@ PH.forEach(p => {
   p.id = slug(p.n);
 });
 
-PH.sort((a, b) => a.brand.localeCompare(b.brand, 'en', {sensitivity:'base'}) || b.y - a.y || (b.rm ?? -1) - (a.rm ?? -1) || a.n.localeCompare(b.n, 'en', {numeric:true, sensitivity:'base'}));
+/* Latest Malaysia-verified releases missing from the prior catalogue.
+   Price field uses the current official Malaysia store price where visible;
+   priceNote preserves launch RRP and storage-variant context. */
+const LATE_2026_MALAYSIA_ADDITIONS = [
+  {
+    brand: 'Apple', n: 'Apple iPhone Duo', y: 2026, launchDate: '2026-10-23',
+    rm: 9499, priceNote: 'Apple Malaysia: 256GB RM9,499; 512GB RM10,499; 1TB RM12,499; 2TB RM15,499 (checked 6 Dec 2026)',
+    priceSource: 'https://www.apple.com/my/shop/buy-iphone/iphone-duo',
+    source: 'https://www.apple.com/my/iphone-duo/specs/',
+    extraSource: 'https://www.apple.com/my/newsroom/2026/10/open-up-to-new-possibilities-with-iphone-duo/',
+    chip: 'A20 Pro', gpuText: 'Apple GPU 7-core', ram: 12, sb: 256, sm: 2048,
+    pn: 'Super Retina XDR foldable OLED (inner + outer)', oled: 1, inch: 7.6, hz: 120, nit: 3000,
+    mah: null, hr: 31, w: null, ww: 25, cam: 48,
+    camNote: '48MP Fusion utama + 48MP Fusion ultra-lebar; 2x optical-quality crop',
+    uw: 48, tz: 0, fr: 18, mainOis: true, stabText: 'Sensor-shift OIS kamera utama',
+    vid: '4K@60fps Dolby Vision; Cinematic 4K@30fps; kamera dalaman 1080p@60fps',
+    ios: 'iOS 27', ipText: 'IP68', glassText: 'Ceramic Shield 2 (depan) + Ceramic Shield (belakang)',
+    fm: 'Rangka titanium dan engsel titanium', g: 254, usb: 3, usbText: 'USB-C 3 (sehingga 10Gb/s)',
+    gText: '254 g (dibuka)'
+  },
+  {
+    brand: 'HONOR', n: 'HONOR Magic9 Pro Max', y: 2026, launchDate: '2026-12-04',
+    rm: 5999, priceNote: 'Harga pelancaran Malaysia · 12GB+512GB · jualan terbuka bermula 4 Dis 2026',
+    source: 'https://www.honor.com/my/phones/honor-magic9-pro-max/spec/',
+    extraSource: 'https://www.honor.com/my/notices/honor-m9p-campaign-terms-and-conditions/',
+    priceSource: 'https://www.honor.com/my/notices/honor-m9p-campaign-terms-and-conditions/',
+    chip: 'Snapdragon 8 Elite Extreme Gen 6', gpuText: 'Adreno 850', ram: 12, sb: 512, sm: 512,
+    pn: 'LTPO OLED', oled: 1, inch: 6.8, hz: 120, nit: 10000,
+    mah: 8000, w: 100, ww: 80, cam: 200,
+    camNote: '200MP utama OIS + 200MP telefoto OIS + 50MP ultra-lebar',
+    uw: 50, tz: 3.5, teleMP: 200, fr: 55, mainOis: true, stabText: 'OIS kamera utama dan telefoto',
+    vid: '4K@30fps (3840×3840); OIS', ios: 'Android 17; MagicOS 11',
+    ipText: 'IP68/IP69/IP69K', glassText: 'HONOR Anti-Scratch NanoCrystal Shield', g: 233,
+    usb: 3, usbText: 'USB Type-C 3'
+  },
+  {
+    brand: 'Huawei', n: 'Huawei nova 16s Pro', y: 2026, launchDate: '2026-11-19',
+    rm: 2899, priceNote: '12GB+512GB · RRP RM3,299; harga e-Store selepas rebat RM2,899 (semakan 6 Dis 2026)',
+    source: 'https://consumer.huawei.com/my/phones/nova16s-pro/specs/',
+    extraSource: 'https://soyacincau.com/2026/11/20/huawei-nova-16s-and-nova-16s-pro-malaysia-launch-price-specs/',
+    priceSource: 'https://consumer.huawei.com/my/phones/',
+    chip: 'Kirin 9010S', ram: 12, sb: 512, sm: 512,
+    pn: 'LTPO OLED', oled: 1, inch: 6.84, hz: 120,
+    mah: 7000, w: 100, cam: 200, camNote: '200MP RYYB utama OIS + 50MP periskop OIS + 50MP ultra-lebar',
+    uw: 50, tz: 3.7, teleMP: 50, fr: 50, mainOis: true, stabText: 'OIS kamera utama dan periskop',
+    vid: 'Sehingga 4K@30fps (kamera belakang dan hadapan)',
+    ios: 'EMUI 16.0', g: 218, ipText: 'Penarafan IP tidak dinyatakan pada spesifikasi Malaysia',
+    usb: 2, usbText: 'USB Type-C'
+  },
+  {
+    brand: 'Huawei', n: 'Huawei nova 16s', y: 2026, launchDate: '2026-11-19',
+    rm: 1999, priceNote: '12GB+256GB · RRP RM2,599; harga e-Store selepas rebat RM1,999 (semakan 6 Dis 2026)',
+    source: 'https://consumer.huawei.com/my/phones/nova16s/specs/',
+    extraSource: 'https://soyacincau.com/2026/11/20/huawei-nova-16s-and-nova-16s-pro-malaysia-launch-price-specs/',
+    priceSource: 'https://consumer.huawei.com/my/phones/',
+    chip: 'Kirin 8020', ram: 12, sb: 256, sm: 256,
+    pn: 'OLED', oled: 1, inch: 6.68, hz: 120,
+    mah: 7000, w: 100, cam: 50, camNote: '50MP utama + 50MP RYYB periskop OIS',
+    uw: 0, tz: 3.3, teleMP: 50, fr: 50, stabText: 'OIS pada kamera periskop',
+    vid: 'Sehingga 4K@30fps (kamera belakang dan hadapan)',
+    ios: 'EMUI 16.0', g: 199,
+    ipText: 'Tidak kalis air profesional (Huawei)', usb: 2, usbText: 'USB Type-C'
+  },
+  {
+    brand: 'Huawei', n: 'Huawei Pura 90s Pro Max', y: 2026, launchDate: '2026-07-14',
+    rm: 4499, priceNote: '12GB+512GB · RRP RM4,899; harga e-Store semasa RM4,499 (semakan 6 Dis 2026)',
+    source: 'https://consumer.huawei.com/my/phones/pura90s-pro-max/specs/',
+    extraSource: 'https://soyacincau.com/2026/07/14/huawei-pura-90s-series-arrives-in-malaysia-200mp-telephoto-flagship-smartphone/',
+    priceSource: 'https://consumer.huawei.com/my/phones/',
+    chip: 'Kirin 9030S', ram: 12, sb: 512, sm: 512,
+    pn: 'LTPO OLED', oled: 1, inch: 6.9, hz: 120,
+    mah: 6000, w: 100, cam: 50, camNote: '50MP utama OIS + 200MP telefoto OIS + 40MP ultra-lebar',
+    uw: 40, tz: 4, teleMP: 200, fr: 13, mainOis: true, stabText: 'OIS kamera utama dan telefoto',
+    vid: 'Sehingga 4K@30fps', ios: 'EMUI 16.0', g: 230.5,
+    ipText: 'IP68/IP69', usb: 2, usbText: 'USB Type-C'
+  },
+  {
+    brand: 'Huawei', n: 'Huawei Pura 90s Pro', y: 2026, launchDate: '2026-07-14',
+    rm: 2999, priceNote: '12GB+256GB RM2,999; 12GB+512GB RM3,299 (e-Store semasa, semakan 6 Dis 2026); RRP RM3,699/RM3,999',
+    source: 'https://consumer.huawei.com/my/phones/pura90s-pro/specs/',
+    extraSource: 'https://soyacincau.com/2026/07/14/huawei-pura-90s-series-arrives-in-malaysia-200mp-telephoto-flagship-smartphone/',
+    priceSource: 'https://consumer.huawei.com/my/phones/',
+    chip: 'Kirin 9030S', ram: 12, sb: 256, sm: 512,
+    pn: 'LTPO OLED', oled: 1, inch: 6.6, hz: 120,
+    mah: 6000, w: 66, cam: 50, camNote: '50MP utama OIS + 50MP macro telefoto OIS + 12.5MP ultra-lebar',
+    uw: 12.5, tz: 4, teleMP: 50, fr: 13, mainOis: true, stabText: 'OIS kamera utama dan telefoto',
+    vid: 'Sehingga 4K@30fps', ios: 'EMUI 16.0', g: 213.5,
+    ipText: 'IP68/IP69', usb: 2, usbText: 'USB Type-C'
+  },
+  {
+    brand: 'Huawei', n: 'Huawei Mate 80 Pro', y: 2026, launchDate: '2026-03-12',
+    rm: 3999, priceNote: 'Harga pelancaran Malaysia · 16GB+512GB · versi Malaysia 4G sahaja',
+    source: 'https://consumer.huawei.com/my/phones/mate80-pro/specs/',
+    extraSource: 'https://soyacincau.com/2026/03/12/huawei-mate-80-pro-with-true-to-colour-camera-officially-launched-in-malaysia-priced-at-rm3999/',
+    priceSource: 'https://soyacincau.com/2026/03/12/huawei-mate-80-pro-with-true-to-colour-camera-officially-launched-in-malaysia-priced-at-rm3999/',
+    chip: 'Kirin 9030 Pro', ram: 16, sb: 512, sm: 512,
+    pn: 'LTPO OLED', oled: 1, inch: 6.75, hz: 120,
+    mah: 5750, w: 100, ww: 80, cam: 50, camNote: '50MP utama aperture boleh ubah OIS + 48MP macro telefoto OIS + 40MP ultra-lebar',
+    uw: 40, tz: 4, teleMP: 48, fr: 13, mainOis: true, stabText: 'OIS kamera utama dan telefoto',
+    vid: 'Sehingga 4K@30fps', ios: 'EMUI 15.0', g: 219,
+    ipText: 'IP68/IP69', glassText: 'Kunlun Glass generasi kedua', usb: 2, usbText: 'USB Type-C'
+  },
+  {
+    brand: 'Huawei', n: 'Huawei Mate X7', y: 2026, launchDate: '2026-01-21',
+    rm: 6688, priceNote: '16GB+512GB · RRP RM8,688; harga runcit/kempen semasa RM6,688 (semakan 6 Dis 2026)',
+    source: 'https://consumer.huawei.com/my/phones/mate-x7/specs/',
+    extraSource: 'https://www.bernama.com/en/general/news.php?id=2515252',
+    priceSource: 'https://consumer.huawei.com/my/phones/',
+    chip: 'Kirin 9030', ram: 16, sb: 512, sm: 512,
+    pn: 'Foldable LTPO OLED (utama + cover)', oled: 1, inch: 8, hz: 120,
+    mah: 5600, w: 66, ww: 50, cam: 50, camNote: '50MP utama OIS + 50MP telefoto macro OIS + 40MP ultra-lebar',
+    uw: 40, tz: 3, teleMP: 50, fr: 8, mainOis: true, stabText: 'OIS kamera utama dan telefoto',
+    vid: 'Sehingga 4K@30fps', ios: 'EMUI 15.0', g: 236,
+    ipText: 'IP58/IP59', usb: 3, usbText: 'USB Type-C 3.1'
+  },
+  {
+    brand: 'vivo', n: 'vivo V80 5G', y: 2026, launchDate: '2026-11-19',
+    rm: 2499, priceNote: '8GB+128GB RM2,499; 8GB+256GB RM2,799; 8GB+512GB RM3,399 (harga e-Store semasa, semakan 6 Dis 2026)',
+    source: 'https://www.vivo.com/my/products/param/v80',
+    extraSource: 'https://shop.vivo.com/my/product/2768',
+    priceSource: 'https://shop.vivo.com/my/products/phone/',
+    chip: 'Snapdragon 7 Gen 4', gpuText: 'Adreno 722', ram: 8, ramMax: 8, sb: 128, sm: 512,
+    pn: 'AMOLED', oled: 1, inch: 6.59, hz: 144, nit: 5000,
+    mah: 7200, w: 90, cam: 50, camNote: '50MP ZEISS OIS utama + 50MP ZEISS super telefoto OIS + 8MP ultra-lebar',
+    uw: 8, tz: 3.7, teleMP: 50, fr: 50, mainOis: true, stabText: 'OIS kamera utama dan telefoto',
+    vid: '4K@60fps kamera hadapan dan belakang', ios: 'Android 17; OriginOS 7', g: 203,
+    ipText: 'IP68/IP69', usb: 2, usbText: 'USB Type-C 2.0'
+  },
+  {
+    brand: 'Xiaomi', n: 'Xiaomi 18 Pro Max', y: 2026, launchDate: '2026-11-27',
+    rm: 5499, priceNote: '12GB+256GB RM5,499; 12GB+512GB RM5,999 (harga promosi e-Store semasa); RRP RM5,999/RM6,499 (semakan 6 Dis 2026)',
+    source: 'https://www.mi.com/my/product/xiaomi-18-pro-max/specs/',
+    extraSource: 'https://www.mi.com/my/support/terms/xiaomi-18-pro-series-first-sale/',
+    priceSource: 'https://www.mi.com/my/store',
+    chip: 'Snapdragon 8 Elite Extreme Gen 6', gpuText: 'Adreno GPU', ram: 12, sb: 256, sm: 512,
+    pn: 'LTPO AMOLED', oled: 1, inch: 6.9, hz: 120, nit: 4000,
+    mah: 7050, w: 100, ww: 50, cam: 200, camNote: 'Leica 200MP utama OIS + 200MP telefoto OIS + 50MP ultra-lebar',
+    uw: 50, tz: 3.2, teleMP: 200, fr: 50, mainOis: true, stabText: 'OIS kamera utama dan telefoto',
+    vid: '8K@30fps; 4K@30/60/120fps Dolby Vision; Log sehingga 4K@120fps',
+    ios: 'Xiaomi HyperOS 4', g: 229, ipText: 'IP68', usb: 3, usbText: 'USB Type-C 3'
+  },
+  {
+    brand: 'Xiaomi', n: 'Xiaomi 18 Pro', y: 2026, launchDate: '2026-11-27',
+    rm: 4299, priceNote: '12GB+256GB RM4,299; 12GB+512GB RM4,999 (harga promosi e-Store semasa); RRP RM4,799/RM5,299 (semakan 6 Dis 2026)',
+    source: 'https://www.mi.com/my/product/xiaomi-18-pro/specs/',
+    extraSource: 'https://www.mi.com/my/support/terms/xiaomi-18-pro-series-first-sale/',
+    priceSource: 'https://www.mi.com/my/store',
+    chip: 'Snapdragon 8 Elite Gen 6', gpuText: 'Adreno GPU', ram: 12, sb: 256, sm: 512,
+    pn: 'LTPO AMOLED', oled: 1, inch: 6.4, hz: 120, nit: 4000,
+    mah: 6000, w: 90, ww: 50, cam: 200, camNote: 'Leica 200MP utama OIS + 200MP telefoto OIS + 50MP ultra-lebar',
+    uw: 50, tz: 3.2, teleMP: 200, fr: 50, mainOis: true, stabText: 'OIS kamera utama dan telefoto',
+    vid: '8K@30fps; 4K@30/60/120fps Dolby Vision; Log sehingga 4K@120fps',
+    ios: 'Xiaomi HyperOS 4', g: 198, ipText: 'IP68', usb: 3, usbText: 'USB Type-C 3'
+  }
+
+  ,{
+    brand: 'vivo', n: 'vivo X Fold6', y: 2026, launchDate: '2026-10-28',
+    rm: 8299, priceNote: '12GB+512GB · RRP RM8,699; rebat tunai RM400 menjadikan harga RM8,299. Disenaraikan dan tersedia melalui laman/kedai rasmi Malaysia pada 28 Okt 2026; laporan pelancaran susulan 6 Dis 2026.',
+    source: 'https://www.vivo.com/my/products/param/x-fold6',
+    extraSource: 'https://www.lowyat.net/2026/408574/vivo-x-fold6-malaysia-launch/',
+    priceSource: 'https://shop.vivo.com/my/product/2749',
+    chip: 'Dimensity 9500 Super Edition', gpuText: 'Arm Mali-G1 Ultra MC12',
+    ram: 12, ramMax: 12, sb: 512, sm: 512,
+    pn: 'Foldable LTPO AMOLED (skrin utama + cover)', oled: 1, inch: 8.02, hz: 120, nit: 5000,
+    mah: 6900, w: 80, ww: 40,
+    cam: 200, camNote: '200MP ZEISS utama OIS + 50MP periskop ZEISS OIS (3x) + 50MP ultra-lebar',
+    uw: 50, tz: 3, teleMP: 50, fr: 20, mainOis: true,
+    stabText: 'OIS kamera utama dan telefoto periskop',
+    vid: '8K; 4K@60fps Dolby Vision; OIS + gyro-EIS',
+    ios: 'Android 17; OriginOS 7 Fold', g: 228, gText: '228 g (Prism Black) / 235 g (Horizon Blue)',
+    ipText: 'IP58/IP59/IPX8/IPX9', usb: 3, usbText: 'USB Type-C 3.2'
+  }
+
+];
+
+for (const model of LATE_2026_MALAYSIA_ADDITIONS) {
+  const existingIndex = PH.findIndex(old => old.brand === model.brand && norm(old.n) === norm(model.n));
+  if (existingIndex >= 0) PH[existingIndex] = { ...PH[existingIndex], ...model };
+  else PH.push({ ...model, id: slug(model.n) });
+}
+
+// Exact Malaysian first-availability / launch dates checked against official or local launch sources.
+const EXACT_MALAYSIA_RELEASE_DATES = [
+  { brand: 'Apple', test: /^Apple iPhone 18(?:\s|$)/i, date: '2026-09-18' },
+  { brand: 'Apple', test: /^Apple iPhone 17(?:\s|$)/i, date: '2025-09-19' },
+  { brand: 'Apple', test: /^Apple iPhone Air$/i, date: '2025-09-19' },
+  { brand: 'Apple', test: /^Apple iPhone 16e$/i, date: '2025-02-28' },
+  { brand: 'Samsung', test: /^Samsung Galaxy Z (?:Fold8|Flip8)/i, date: '2026-08-14' },
+  { brand: 'Google', test: /^Google Pixel 11/i, date: '2026-08-20' },
+  { brand: 'Nothing', test: /^Nothing Phone \(4b\)$/i, date: '2026-09-20' },
+  { brand: 'OPPO', test: /^OPPO Find X10/i, date: '2026-10-22' },
+  { brand: 'OnePlus', test: /^OnePlus 15R/i, date: '2026-04-08' },
+  { brand: 'Infinix', test: /^Infinix NOTE 60 Ultra$/i, date: '2026-03-13' },
+  { brand: 'iQOO', test: /^iQOO 15R$/i, date: '2026-03-02' },
+  { brand: 'iQOO', test: /^iQOO Z11(?:x)? 5G$/i, date: '2026-05-06' },
+  { brand: 'realme', test: /^realme 16 Pro(?:\+)? 5G(?: Harry Potter Edition)?$/i, date: '2026-04-07' },
+  { brand: 'REDMAGIC', test: /^REDMAGIC 12 Pro$/i, date: '2026-11-10' },
+  { brand: 'Redmi', test: /^Redmi Note 15 Pro(?:\+)? 5G$/i, date: '2026-01-22' },
+  { brand: 'Redmi', test: /^Redmi Note 15(?: 5G)?$/i, date: '2026-01-15' },
+  { brand: 'TECNO', test: /^TECNO CAMON 50 Ultra 5G$/i, date: '2026-03-13' },
+  { brand: 'vivo', test: /^vivo X500/i, date: '2026-10-27' },
+  { brand: 'vivo', test: /^vivo V80/i, date: '2026-11-19' },
+  { brand: 'POCO', test: /^POCO X8s$/i, date: '2026-11-06' }
+];
+for (const p of PH) {
+  const exact = EXACT_MALAYSIA_RELEASE_DATES.find(x => x.brand === p.brand && x.test.test(p.n));
+  if (exact && !p.launchDate) p.launchDate = exact.date;
+}
+
+/* Group the catalogue into product families. Known exact Malaysia release
+   dates drive series order; year-only data is retained where the exact day
+   has not been verified. Within a family, highest listed price comes first. */
+function seriesInfo(p) {
+  const n = String(p.n || '').replace(/^(Apple|Samsung|Google|HONOR|Huawei|Infinix|Nothing|OPPO|OnePlus|POCO|REDMAGIC|Redmi|TECNO|Xiaomi|iQOO|realme|vivo)\s+/i, '').trim();
+  let label = n;
+  let m;
+  const set = value => { label = value; };
+
+  if (p.brand === 'Apple') {
+    if (/^iPhone\s+Duo/i.test(n)) set('iPhone Duo');
+    else if (/^iPhone\s+Air$/i.test(n)) set('iPhone 17');
+    else if (/^iPhone\s+XS(?:\s|$)/i.test(n)) set('iPhone XS');
+    else if ((m = n.match(/^iPhone\s+(\d+[a-z]?)/i))) set(`iPhone ${m[1].toLowerCase()}`);
+    else if ((m = n.match(/^iPhone\s+(SE)/i))) set(`iPhone ${m[1]}`);
+  } else if (p.brand === 'Samsung') {
+    if ((m = n.match(/^Galaxy\s+(S\d+)/i))) set(`Galaxy ${m[1]}`);
+    else if ((m = n.match(/^Galaxy\s+(Z\s*Fold\s*\d+)/i))) set(`Galaxy Z Fold${m[1].match(/\d+/)[0]}`);
+    else if ((m = n.match(/^Galaxy\s+(Z\s*Flip\s*\d+)/i))) set(`Galaxy Z Flip${m[1].match(/\d+/)[0]}`);
+    else if ((m = n.match(/^Galaxy\s+(A\d+)/i))) set(`Galaxy ${m[1]}`);
+  } else if (p.brand === 'Google') {
+    if ((m = n.match(/^Pixel\s+(\d+)/i))) set(`Pixel ${m[1]}`);
+  } else if (p.brand === 'HONOR') {
+    if ((m = n.match(/^Magic\s+(V\d+)/i))) set(`Magic ${m[1]}`);
+    else if ((m = n.match(/^Magic\s*(\d+)/i))) set(`Magic ${m[1]}`);
+    else if ((m = n.match(/^(\d{3})/i))) set(`${m[1]} Series`);
+    else if ((m = n.match(/^(X\d+[A-Za-z]?)/i))) set(`${m[1]} Series`);
+  } else if (p.brand === 'Huawei') {
+    if ((m = n.match(/^(nova\s*\d+[a-z]?)/i))) set(m[1].replace(/\s+/g,' '));
+    else if ((m = n.match(/^(Pura\s*\d+[a-z]?)/i))) set(m[1].replace(/\s+/g,' '));
+    else if ((m = n.match(/^(Mate\s*X\d+)/i))) set(m[1].replace(/\s+/g,' '));
+    else if ((m = n.match(/^(Mate\s*\d+)/i))) set(m[1].replace(/\s+/g,' '));
+  } else if (p.brand === 'Xiaomi') {
+    if ((m = n.match(/^(\d+T?)/i))) set(`Xiaomi ${m[1]}`);
+  } else if (p.brand === 'Redmi') {
+    if ((m = n.match(/^(Note\s*\d+)/i))) set(m[1].replace(/\s+/g,' '));
+    else if ((m = n.match(/^(\d+)/i))) set(`Redmi ${m[1]}`);
+  } else if (p.brand === 'POCO') {
+    if ((m = n.match(/^([FXMC]\d+)/i))) set(m[1]);
+  } else if (p.brand === 'OPPO') {
+    if ((m = n.match(/^(Find\s+X\d+|Find\s+N\d+)/i))) set(m[1].replace(/\s+/g,' '));
+    else if ((m = n.match(/^(Reno\s*\d+)/i))) set(m[1].replace(/\s+/g,' '));
+    else if ((m = n.match(/^(A\d+)/i))) set(m[1]);
+  } else if (p.brand === 'vivo') {
+    if ((m = n.match(/^(X\s*Fold\s*\d+)/i))) set(m[1].replace(/\s+/g,' '));
+    else if ((m = n.match(/^(X\d+)/i))) set(m[1]);
+    else if ((m = n.match(/^(V\d+)/i))) set(m[1]);
+    else if ((m = n.match(/^(Y\d+)/i))) set(m[1]);
+  } else if (p.brand === 'Nothing') {
+    if ((m = n.match(/^Phone\s*\((\d+[a-z]?)\)/i))) set(`Phone (${m[1]})`);
+  } else if (p.brand === 'OnePlus') {
+    if ((m = n.match(/^(Nord\s+CE\s*\d+)/i))) set(m[1].replace(/\s+/g,' '));
+    else if ((m = n.match(/^(Nord\s+\d+)/i))) set(m[1].replace(/\s+/g,' '));
+    else if ((m = n.match(/^(\d+R?)/i))) set(`OnePlus ${m[1]}`);
+  } else if (p.brand === 'iQOO') {
+    if ((m = n.match(/^(Z\s*\d+)/i))) set(m[1].replace(/\s+/g,''));
+    else if ((m = n.match(/^(Neo\s*\d+)/i))) set(m[1].replace(/\s+/g,' '));
+    else if ((m = n.match(/^(\d+R?)/i))) set(`iQOO ${m[1]}`);
+  } else if (p.brand === 'realme') {
+    if ((m = n.match(/^(GT\s*\d+)/i))) set(m[1].replace(/\s+/g,' '));
+    else if ((m = n.match(/^(\d+)\s*(Pro\+?|T|x|i)?/i))) {
+      const suffix = /^Pro/i.test(m[2] || '') ? ' Pro' : (m[2] || '');
+      set(`${m[1]}${suffix}`);
+    }
+    else if ((m = n.match(/^(C\s*\d+)/i))) set(m[1].replace(/\s+/g,''));
+    else if ((m = n.match(/^(P\s*\d+)/i))) set(m[1].replace(/\s+/g,' '));
+    else if ((m = n.match(/^(Note\s*\d+)/i))) set(m[1].replace(/\s+/g,' '));
+  } else if (p.brand === 'Infinix') {
+    if ((m = n.match(/^(NOTE\s*\d+)/i))) set(m[1].replace(/\s+/g,' '));
+    else if ((m = n.match(/^(HOT\s*\d+)/i))) set(m[1].replace(/\s+/g,' '));
+    else if ((m = n.match(/^(GT\s*\d+)/i))) set(m[1].replace(/\s+/g,' '));
+    else if ((m = n.match(/^(SMART\s*\d+)/i))) set(m[1].replace(/\s+/g,' '));
+  } else if (p.brand === 'TECNO') {
+    if ((m = n.match(/^(CAMON\s*\d+)/i))) set(m[1].replace(/\s+/g,' '));
+    else if ((m = n.match(/^(SPARK\s*(?:Go\s*)?\d+)/i))) set(m[1].replace(/\s+/g,' '));
+    else if ((m = n.match(/^(POVA\s*\d+)/i))) set(m[1].replace(/\s+/g,' '));
+  } else if (p.brand === 'REDMAGIC') {
+    if ((m = n.match(/^(\d+)/i))) set(`REDMAGIC ${m[1]}`);
+  }
+
+  const date = p.launchDate || `${p.y || 1900}-01-01`;
+  const yearLabel = p.launchDate ? new Intl.DateTimeFormat('ms-MY', { day:'numeric', month:'short', year:'numeric', timeZone:'UTC' }).format(new Date(`${p.launchDate}T00:00:00Z`)) : String(p.y || 'Tarikh tidak diketahui');
+  return { key: `${p.brand}|${label.toLowerCase()}`, label, date, dateLabel: yearLabel };
+}
+
+const SERIES_ORDER = new Map();
+for (const p of PH) {
+  const info = seriesInfo(p);
+  const current = SERIES_ORDER.get(info.key);
+  if (!current || info.date > current.date) SERIES_ORDER.set(info.key, info);
+}
+
+PH.sort((a, b) => {
+  const sa = seriesInfo(a), sb = seriesInfo(b);
+  return a.brand.localeCompare(b.brand, 'en', {sensitivity:'base'})
+    || (SERIES_ORDER.get(sb.key).date.localeCompare(SERIES_ORDER.get(sa.key).date))
+    || sa.label.localeCompare(sb.label, 'en', {numeric:true, sensitivity:'base'})
+    || (b.rm ?? -1) - (a.rm ?? -1)
+    || a.n.localeCompare(b.n, 'en', {numeric:true, sensitivity:'base'});
+});
 
 const BY = Object.assign(Object.create(null), Object.fromEntries(PH.map(p => [p.id, p])));
 PH.filter(p=>p.brand==='Apple').forEach(p=>{BY[p.id.replace(/^apple-/, '')]=p; BY[p.id.replace(/^apple-iphone-/, 'phone-')]=p});
@@ -7891,15 +8211,36 @@ function makeCombo(inputId, listId) {
     }
 
     let lastBrand = '';
+    let lastSeries = '';
     shown.forEach((p, i) => {
-      if (p.brand !== lastBrand) { const heading = document.createElement('li'); heading.setAttribute('role','presentation'); heading.className = 'empty'; heading.textContent = p.brand; list.appendChild(heading); lastBrand=p.brand; }
+      const info = seriesInfo(p);
+      if (p.brand !== lastBrand) {
+        const heading = document.createElement('li');
+        heading.setAttribute('role','presentation');
+        heading.className = 'empty brand-heading';
+        heading.textContent = p.brand;
+        list.appendChild(heading);
+        lastBrand = p.brand;
+        lastSeries = '';
+      }
+      if (info.key !== lastSeries) {
+        const seriesHeading = document.createElement('li');
+        seriesHeading.setAttribute('role','presentation');
+        seriesHeading.className = 'empty series-heading';
+        seriesHeading.textContent = `${info.label} · ${info.dateLabel}`;
+        list.appendChild(seriesHeading);
+        lastSeries = info.key;
+      }
       const li = document.createElement('li');
 
       li.id = `${listId}-${i}`;
       li.setAttribute('role', 'option');
 
-      li.innerHTML =
-        `<span>${p.n}</span><small>${p.y} · ${rm(p.rm)}</small>`;
+      const modelName = document.createElement('span');
+      modelName.textContent = p.n;
+      const modelMeta = document.createElement('small');
+      modelMeta.textContent = `${info.dateLabel} · ${rm(p.rm)}`;
+      li.append(modelName, modelMeta);
 
       li.addEventListener('pointerdown', e => {
         if (e.pointerType === 'mouse') {
